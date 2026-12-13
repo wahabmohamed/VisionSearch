@@ -1,0 +1,19 @@
+# Documents (non publiés)
+docs/
+
+# Base d'images et sorties de l'harmonisation
+BD_images*/
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/

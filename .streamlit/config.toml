@@ -1,0 +1,44 @@
+# VisionSearch — configuration Streamlit (thème clair premium)
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false      # navigation personnalisée (frontend/navigation.py)
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#4F46E5"
+borderColor = "#E2E8F0"
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F8FAFC"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+baseFontSize = 15
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap, sans-serif"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+greenColor = "#10B981"
+orangeColor = "#F59E0B"
+redColor = "#EF4444"
+violetColor = "#6366F1"
+blueColor = "#4F46E5"
+chartCategoricalColors = ["#4F46E5", "#10B981", "#F59E0B", "#0EA5E9", "#EC4899", "#8B5CF6", "#64748B"]
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
+
+# Mode sombre (prévu) : décommenter pour proposer le choix clair / sombre.
+# Les couleurs des composants personnalisés se trouvent dans frontend/theme.py (THEME_SOMBRE).
+# [theme.dark]
+# backgroundColor = "#0B1020"
+# secondaryBackgroundColor = "#111827"
+# textColor = "#E2E8F0"
+# borderColor = "#1F2937"
