@@ -1,8 +1,7 @@
 """
 Navigation de VisionSearch : registre des pages et barre latérale.
 
-Pour activer une page d'une prochaine séance : passer `disponible=True` dans PAGES
-et remplacer le contenu de son fichier dans frontend/pages/.
+Pour ajouter une page : créer son fichier dans frontend/pages/ et l'ajouter à PAGES.
 """
 
 import os
@@ -19,8 +18,6 @@ class SpecPage:
     titre: str
     fichier: str
     icone: str
-    disponible: bool = True
-    seance: str = ""
     defaut: bool = False
 
 
@@ -28,7 +25,6 @@ class SpecPage:
 ACCUEIL = "Accueil"
 SEANCE_1 = "Séance 1"
 SEANCE_2 = "Séance 2"
-A_VENIR = "Prochaines séances"
 THEMES = {SEANCE_1: "Préparation de la base", SEANCE_2: "Couleur et formats"}
 
 PAGES = [
@@ -45,10 +41,6 @@ PAGES = [
     SpecPage(SEANCE_2, "Nuages 3D", "frontend/pages/nuages.py", ":material/scatter_plot:"),
     SpecPage(SEANCE_2, "Tableau colorimétrique", "frontend/pages/tableau_couleur.py", ":material/dashboard:"),
     SpecPage(SEANCE_2, "Formats et compression", "frontend/pages/formats.py", ":material/compress:"),
-    SpecPage(A_VENIR, "Extraction de caractéristiques", "frontend/pages/extraction.py",
-             ":material/blur_on:", disponible=False, seance="Séance 3"),
-    SpecPage(A_VENIR, "Recherche par similarité", "frontend/pages/recherche.py",
-             ":material/image_search:", disponible=False, seance="Prochainement"),
 ]
 
 _SANS_BASE = "__autre__"
@@ -98,11 +90,7 @@ def construire():
                 section = spec.section
                 theme = f'<span>{THEMES[section]}</span>' if section in THEMES else ""
                 st.html(f'<div class="vs-nav-section{" seance" if theme else ""}">{section}{theme}</div>')
-            if spec.disponible:
-                st.page_link(page, label=spec.titre, icon=spec.icone)
-            else:
-                with st.container(key=f"vsnav-futur-{spec.fichier.split('/')[-1][:-3]}"):
-                    st.page_link(page, label=spec.titre, icon=spec.icone, help=f"{spec.seance} — pas encore disponible")
+            st.page_link(page, label=spec.titre, icon=spec.icone)
 
         st.html(f'<div class="vs-pied">VisionSearch v{VERSION} · Séances 1 et 2<br>'
                 f'Mini-moteur de recherche d\'images par le contenu</div>')

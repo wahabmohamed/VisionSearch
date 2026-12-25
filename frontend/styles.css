@@ -65,15 +65,6 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 [data-testid="stSidebar"] [data-testid="stPageLink"] a:hover { background: var(--vs-surface-2); }
 [data-testid="stSidebar"] [data-testid="stPageLink"] p { font-size: .9rem; font-weight: 500; }
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .35rem; }
-/* Pages des séances futures : atténuées + badge « Bientôt » */
-[class*="st-key-vsnav-futur"] [data-testid="stPageLink"] a { opacity: .72; }
-[class*="st-key-vsnav-futur"] [data-testid="stPageLink"] p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-[class*="st-key-vsnav-futur"] [data-testid="stPageLink"] a::after {
-  content: "Bientôt"; margin-left: auto; flex: none;
-  font-size: .64rem; font-weight: 700; letter-spacing: .02em;
-  padding: .1rem .4rem; border-radius: 5px;
-  background: var(--vs-surface-2); color: var(--vs-texte-2);
-}
 
 .vs-base-etat {
   display: flex; align-items: center; gap: .5rem; margin-top: .35rem;
