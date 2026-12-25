@@ -3,4 +3,5 @@ plotly>=6.0
 pandas>=2.0
 numpy>=2.0
 matplotlib>=3.9
-pillow>=11.0
+pillow>=11.3
+opencv-python>=4.10

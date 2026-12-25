@@ -3,14 +3,14 @@
 import numpy as np
 import streamlit as st
 
-from frontend import components as ui, data, graphiques as gr
+from frontend import components as ui, data, graphiques as gr, navigation
 
 base, df = ui.exiger_base()
 
 actions = ui.page_header(
     "Vue d'ensemble",
     "Synthèse de la base d'images : composition, qualité et état du pipeline de recherche par le contenu.",
-    actions=True)
+    fil=(), actions=True)
 with actions:
     c1, c2 = st.columns(2)
     if c1.button("Explorer", icon=":material/photo_library:", width="stretch"):
@@ -29,12 +29,27 @@ for cls in choix:
         figures.append(f'<figure><img src="{uri}" alt="{ui.e(cls)}"><figcaption>{ui.e(cls)}</figcaption></figure>')
 st.html(
     f'<div class="vs-hero"><div>'
-    f'<span class="vs-hero-eyebrow">{ui.icone("etincelle", 13)} Content-Based Image Retrieval · Séance 1</span>'
+    f'<span class="vs-hero-eyebrow">{ui.icone("etincelle", 13)} Content-Based Image Retrieval · Séances 1 et 2</span>'
     f'<h2 class="vs-hero-titre">Explore, analyse et <em>transforme</em> tes données visuelles.</h2>'
     f'<p class="vs-hero-texte">VisionSearch prépare une base d\'images pour la recherche par le contenu : '
     f'inventaire, contrôle qualité, statistiques et harmonisation des formats et des résolutions, '
     f'avant l\'extraction de caractéristiques et le calcul de similarité.</p></div>'
     f'<div class="vs-mosaique">{"".join(figures)}</div></div>')
+st.html('<div style="height:1.1rem"></div>')
+
+# --- Travail par séance ---------------------------------------------------------------
+ui.section("Le TP, séance par séance", "Chaque page correspond à une partie de l'énoncé.")
+RESUMES = {
+    navigation.SEANCE_1: "Explorer la base, mesurer son hétérogénéité, puis l'harmoniser en JPEG 224×224.",
+    navigation.SEANCE_2: "Comprendre les pixels : espaces de couleurs, canaux, quantification, 3D et compression.",
+}
+for col, (seance, resume) in zip(st.columns(2, gap="medium"), RESUMES.items()):
+    with col, ui.carte(f"dash-{seance[-1]}"):
+        ui.section(navigation.THEMES[seance], resume, eyebrow=seance)
+        gauche, droite = st.columns(2)
+        pages = [p for p in navigation.PAGES if p.section == seance]
+        for i, p in enumerate(pages):
+            (gauche if i < (len(pages) + 1) // 2 else droite).page_link(p.fichier, label=p.titre, icon=p.icone)
 st.html('<div style="height:1.1rem"></div>')
 
 # --- KPI ----------------------------------------------------------------------------
@@ -98,7 +113,8 @@ ui.pipeline([
     ("Base d'images", f"{len(df)} images, {n_classes} classes", "fait", "Terminé"),
     ("Harmonisation", "JPEG · 224×224 · vérification", "fait" if harmonise else "dispo",
      "Terminé" if harmonise else "Disponible"),
-    ("Extraction de caractéristiques", "Couleur, texture, forme", "futur", "Séance 2"),
+    ("Analyse des couleurs", "Espaces, canaux, quantification", "dispo", "Disponible"),
+    ("Extraction de caractéristiques", "Couleur, texture, forme", "futur", "Séance 3"),
     ("Calcul de similarité", "Distances entre descripteurs", "futur", "Prochainement"),
     ("Résultats", "Images les plus proches", "futur", "Prochainement"),
 ])

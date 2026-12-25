@@ -91,7 +91,7 @@ def chip(texte, nom_icone=None):
     return f'<span class="vs-chip">{ic}{e(str(texte))}</span>'
 
 
-def page_header(titre, description, fil=("Workspace",), actions=False, meta_extra=()):
+def page_header(titre, description, fil=("Séance 1",), actions=False, meta_extra=()):
     """En-tête de page : fil d'Ariane, titre, description, base active.
     Si actions=True, renvoie une colonne à droite pour y placer les boutons de la page."""
     base = st.session_state.get("base", "")

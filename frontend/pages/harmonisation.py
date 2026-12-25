@@ -18,7 +18,7 @@ ui.page_header(
     "Harmonisation",
     "Uniformiser la base pour la suite du projet : un format unique et une résolution commune, "
     "sur une copie de travail.",
-    fil=("Data processing",))
+    fil=("Séance 1",))
 
 # --- Garde-fou : la source ne peut pas être un dossier de sortie ----------------------------------
 if data.est_dossier_de_sortie(base):

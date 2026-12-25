@@ -7,11 +7,11 @@ from frontend import components as ui
 ui.page_header(
     "Recherche par similarité",
     "Retrouver les images de la base les plus proches d'une image requête.",
-    fil=("Visual intelligence",), meta_extra=[ui.badge("Prochainement", "neutre")])
+    fil=("Prochaines séances",), meta_extra=[ui.badge("Prochainement", "neutre")])
 
 ui.etat_vide(
     "Disponible lors d'une prochaine séance",
-    "La recherche nécessite d'abord l'extraction de caractéristiques (Séance 2). "
+    "La recherche nécessite d'abord l'extraction de caractéristiques (Séance 3). "
     "Aucune recherche ni aucun score de similarité n'est encore calculé.",
     "recherche")
 st.html('<div style="height:1.2rem"></div>')

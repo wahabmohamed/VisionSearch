@@ -4,9 +4,11 @@ Projet universitaire de **CBIR** (*Content-Based Image Retrieval*, recherche d'i
 
 **Séance 1** : préparer la base d'images avant la recherche. Il faut l'explorer, mesurer son hétérogénéité, puis l'harmoniser (un seul format, une seule taille).
 
+**Séance 2** : comprendre le contenu numérique des images : espaces de couleurs, canaux, quantification, nuages 3D, formats et compression.
+
 Le projet contient deux choses :
 
-- **le code du TP** (`seance1/tp_seance1.py`), avec toutes les fonctions demandées par l'énoncé ;
+- **le code du TP** (`seance1/` et `seance2/`), avec toutes les fonctions demandées par l'énoncé ;
 - **VisionSearch**, une application web Streamlit qui présente tout le travail de façon visuelle et interactive.
 
 ![Vue d'ensemble](captures/vue_ensemble.png)
@@ -32,6 +34,30 @@ La base de départ est **hétérogène** :
 | Poids | de 3,5 Ko à 33,7 Mo |
 
 Après harmonisation, on a **68 images converties** et **310 / 310 images conformes** (JPEG, 224×224).
+
+---
+
+## Séance 2 : couleur et formats
+
+| Partie | Code | Page de l'application |
+|---|---|---|
+| Pillow / OpenCV, propriétés, type d'image | `chargement.py` | Représentation |
+| Espaces de couleurs et conversions manuelles | `espaces.py`, `conversions.py` | Espaces de couleurs |
+| Canaux, images multi-canaux | `canaux.py` | Canaux |
+| Quantification uniforme | `quantification.py` | Quantification |
+| Nuages de points 3D | `nuages3d.py` | Nuages 3D |
+| Tableau de bord | `tableau_bord.py` | Tableau colorimétrique |
+| Formats, compression, EXIF | `formats.py` | Formats et compression |
+
+Les conversions manuelles sont comparées à OpenCV : l'erreur moyenne reste inférieure à 1 niveau sur 255.
+Les réponses aux questions de l'énoncé sont dans `notebooks/TP_Seance2.ipynb`.
+
+![Tableau colorimétrique](captures/tableau_couleur.png)
+
+<p>
+  <img src="captures/nuages_3d.png" width="49%" alt="Nuages 3D">
+  <img src="captures/formats.png" width="49%" alt="Formats et compression">
+</p>
 
 ---
 
@@ -69,6 +95,9 @@ Après harmonisation, on a **68 images converties** et **310 / 310 images confor
 ├── seance1/
 │   └── tp_seance1.py       Code du TP : 18 fonctions de l'énoncé + 7 fonctions outils
 │
+├── seance2/                Code de la Séance 2, un fichier par partie de l'énoncé
+│   └── tp_seance2.py       Regroupe toutes les fonctions
+│
 ├── frontend/               Interface VisionSearch
 │   ├── theme.py            Couleurs, polices, style des graphiques
 │   ├── styles.css          Feuille de style
@@ -79,12 +108,13 @@ Après harmonisation, on a **68 images converties** et **310 / 310 images confor
 │   └── pages/              Une page = un fichier
 │
 ├── notebooks/
+│   ├── TP_Seance2.ipynb    Notebook de la Séance 2 (exécuté, avec les réponses)
 │   └── TP_Seance1.ipynb    Notebook de rendu (exécuté, avec les figures)
 │
 └── captures/               Captures d'écran pour ce README
 ```
 
-L'interface **appelle** les fonctions du TP (`seance1/`) et ne refait aucun calcul de son côté.
+L'interface **appelle** les fonctions du TP (`seance1/`, `seance2/`) et ne refait aucun calcul de son côté.
 
 ---
 
@@ -121,9 +151,9 @@ L'harmonisation crée `BD_images_harmonisee/` et `BD_images_resized/` à côté 
 
 ## Technologies
 
-Python · Streamlit · Plotly · Pillow · NumPy · pandas · Matplotlib
+Python · Streamlit · Plotly · Pillow · OpenCV · NumPy · pandas · Matplotlib
 
 ## Suite du projet
 
-- **Séance 2** : extraction de caractéristiques (couleur, texture, forme)
+- **Séance 3** : extraction de caractéristiques (couleur, texture, forme)
 - **Séances suivantes** : calcul de similarité et recherche des *k* images les plus proches

@@ -13,7 +13,7 @@ base, _ = ui.exiger_base()
 ui.page_header(
     "Validation des données",
     "Vérifier qu'une base respecte le format et la résolution cibles avant l'extraction de caractéristiques.",
-    fil=("Data processing",))
+    fil=("Séance 1",))
 
 bases = data.bases_disponibles()
 if not any(data.meme_chemin(base, c) for c in bases.values()):

@@ -3,6 +3,7 @@ docs/
 
 # Base d'images et sorties de l'harmonisation
 BD_images*/
+resultats_seance2/
 *.zip
 
 # Python

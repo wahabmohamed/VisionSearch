@@ -24,16 +24,30 @@ class SpecPage:
     defaut: bool = False
 
 
+# Sections du menu : une par séance du TP
+ACCUEIL = "Accueil"
+SEANCE_1 = "Séance 1"
+SEANCE_2 = "Séance 2"
+A_VENIR = "Prochaines séances"
+THEMES = {SEANCE_1: "Préparation de la base", SEANCE_2: "Couleur et formats"}
+
 PAGES = [
-    SpecPage("WORKSPACE", "Vue d'ensemble", "frontend/pages/dashboard.py", ":material/space_dashboard:", defaut=True),
-    SpecPage("WORKSPACE", "Explorateur d'images", "frontend/pages/exploration.py", ":material/photo_library:"),
-    SpecPage("WORKSPACE", "Analyses statistiques", "frontend/pages/statistiques.py", ":material/monitoring:"),
-    SpecPage("WORKSPACE", "Galerie", "frontend/pages/galerie.py", ":material/grid_view:"),
-    SpecPage("DATA PROCESSING", "Harmonisation", "frontend/pages/harmonisation.py", ":material/tune:"),
-    SpecPage("DATA PROCESSING", "Validation des données", "frontend/pages/validation.py", ":material/fact_check:"),
-    SpecPage("VISUAL INTELLIGENCE", "Extraction de caractéristiques", "frontend/pages/extraction.py",
-             ":material/blur_on:", disponible=False, seance="Séance 2"),
-    SpecPage("VISUAL INTELLIGENCE", "Recherche par similarité", "frontend/pages/recherche.py",
+    SpecPage(ACCUEIL, "Vue d'ensemble", "frontend/pages/dashboard.py", ":material/space_dashboard:", defaut=True),
+    SpecPage(SEANCE_1, "Explorateur d'images", "frontend/pages/exploration.py", ":material/photo_library:"),
+    SpecPage(SEANCE_1, "Analyses statistiques", "frontend/pages/statistiques.py", ":material/monitoring:"),
+    SpecPage(SEANCE_1, "Galerie", "frontend/pages/galerie.py", ":material/grid_view:"),
+    SpecPage(SEANCE_1, "Harmonisation", "frontend/pages/harmonisation.py", ":material/tune:"),
+    SpecPage(SEANCE_1, "Validation des données", "frontend/pages/validation.py", ":material/fact_check:"),
+    SpecPage(SEANCE_2, "Représentation", "frontend/pages/representation.py", ":material/data_array:"),
+    SpecPage(SEANCE_2, "Espaces de couleurs", "frontend/pages/espaces_couleurs.py", ":material/palette:"),
+    SpecPage(SEANCE_2, "Canaux", "frontend/pages/canaux.py", ":material/layers:"),
+    SpecPage(SEANCE_2, "Quantification", "frontend/pages/quantification.py", ":material/gradient:"),
+    SpecPage(SEANCE_2, "Nuages 3D", "frontend/pages/nuages.py", ":material/scatter_plot:"),
+    SpecPage(SEANCE_2, "Tableau colorimétrique", "frontend/pages/tableau_couleur.py", ":material/dashboard:"),
+    SpecPage(SEANCE_2, "Formats et compression", "frontend/pages/formats.py", ":material/compress:"),
+    SpecPage(A_VENIR, "Extraction de caractéristiques", "frontend/pages/extraction.py",
+             ":material/blur_on:", disponible=False, seance="Séance 3"),
+    SpecPage(A_VENIR, "Recherche par similarité", "frontend/pages/recherche.py",
              ":material/image_search:", disponible=False, seance="Prochainement"),
 ]
 
@@ -82,13 +96,14 @@ def construire():
         for spec, page in pages.items():
             if spec.section != section:
                 section = spec.section
-                st.html(f'<div class="vs-nav-section">{section}</div>')
+                theme = f'<span>{THEMES[section]}</span>' if section in THEMES else ""
+                st.html(f'<div class="vs-nav-section{" seance" if theme else ""}">{section}{theme}</div>')
             if spec.disponible:
                 st.page_link(page, label=spec.titre, icon=spec.icone)
             else:
                 with st.container(key=f"vsnav-futur-{spec.fichier.split('/')[-1][:-3]}"):
                     st.page_link(page, label=spec.titre, icon=spec.icone, help=f"{spec.seance} — pas encore disponible")
 
-        st.html(f'<div class="vs-pied">VisionSearch v{VERSION} · Séance 1<br>'
+        st.html(f'<div class="vs-pied">VisionSearch v{VERSION} · Séances 1 et 2<br>'
                 f'Mini-moteur de recherche d\'images par le contenu</div>')
     return nav
